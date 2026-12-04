@@ -12,6 +12,9 @@ updates:
       # TypeScript 7 drops the JS API that Next.js and typescript-eslint use.
       - dependency-name: typescript
         versions: [">=7"]
+      # Node types follow the runtime major (Node 26 in CI and on Vercel), or code could call APIs the server lacks.
+      - dependency-name: "@types/node"
+        versions: [">=27"]
 
   - package-ecosystem: github-actions
     directory: /
