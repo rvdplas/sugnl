@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
-import { getSql } from "@/lib/db";
-import { createUnsubscribeToken, verifyUnsubscribeToken } from "@/lib/unsubscribeToken";
+import { getSql } from "./db.ts";
+import { createUnsubscribeToken, verifyUnsubscribeToken } from "./unsubscribeToken.ts";
 
 // Domain rules: see GLOSSARY.md (Newsletter section).
 const PENDING_SUBSCRIPTION_TTL = "7 days";

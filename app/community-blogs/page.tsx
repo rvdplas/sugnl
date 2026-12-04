@@ -87,7 +87,7 @@ export default async function BlogPage() {
         type="application/ld+json"
         nonce={nonce}
         suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogListSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogListSchema).replace(/</g, "\\u003c") }}
       />
 
       <PageIntro
