@@ -10,4 +10,6 @@ function isEnabled(value: string | undefined): boolean {
 
 export const featureFlags = {
   newsletter: isEnabled(process.env.NEXT_PUBLIC_FEATURE_NEWSLETTER),
+  // Shows the Christmas battle outside its season (lib/christmasSeason.ts), to work on it or review it.
+  christmasPreview: isEnabled(process.env.FEATURE_CHRISTMAS_PREVIEW),
 };
