@@ -4,10 +4,13 @@ import { Plus_Jakarta_Sans, Sora } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
 import SiteBanner from "@/components/SiteBanner";
+import ChristmasBattle from "@/components/christmas/ChristmasBattle";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next"
 import { siteUrl } from "@/lib/siteUrl";
 import { getUpcomingBanners } from "@/lib/siteBanner";
+import { isChristmasSeason } from "@/lib/christmasSeason";
+import { featureFlags } from "@/lib/featureFlags";
 import { connection } from "next/server";
 import { headers } from "next/headers";
 import "./globals.css";
@@ -47,6 +50,7 @@ export default async function RootLayout({
   await connection();
   const banners = await getUpcomingBanners();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const christmas = isChristmasSeason() || featureFlags.christmasPreview;
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -63,14 +67,15 @@ export default async function RootLayout({
         >
           Skip to main content
         </a>
-        <SiteHeader />
+        <SiteHeader christmas={christmas} />
         <SiteBanner banners={banners} />
         <main id="main" className="min-h-screen">{children}</main>
         <SpeedInsights />
         <Analytics />
         <CookieConsentBanner />
+        {christmas && <ChristmasBattle />}
         <footer className="mt-16 border-t border-(--nav-line) bg-(--nav-bg)">
-          <div className="mx-auto max-w-6xl px-4 py-8 text-center text-sm text-(--nav-text-muted)">
+          <div className={`mx-auto max-w-6xl px-4 py-8 text-center text-sm text-(--nav-text-muted) ${christmas ? "pb-28" : ""}`}>
             <p>© {new Date().getFullYear()} SUGNL Community. All rights reserved.</p>
             <div className="mt-2 flex justify-center gap-4">
               <Link

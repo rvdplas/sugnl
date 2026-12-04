@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "@/components/ThemeToggle";
+import BattleToggle from "@/components/christmas/BattleToggle";
 import { featureFlags } from "@/lib/featureFlags";
 
 const navigationItems = [
@@ -19,7 +20,7 @@ const navigationItems = [
   { href: "/organizers", label: "About us", priority: "secondary" },
 ];
 
-export default function SiteHeader() {
+export default function SiteHeader({ christmas = false }: { christmas?: boolean }) {
   const pathname = usePathname();
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
   const desktopMoreMenuRef = useRef<HTMLDetailsElement>(null);
@@ -148,10 +149,12 @@ export default function SiteHeader() {
                 </details>
               )}
             </div>
+            {christmas && <BattleToggle />}
             <ThemeToggle />
           </div>
 
           <div className="flex items-center gap-2 md:hidden">
+            {christmas && <BattleToggle />}
             <ThemeToggle />
             <details ref={mobileMenuRef} className="group relative">
               <summary
